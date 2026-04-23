@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgentBot — Propuesta Tecnológica Inmobiliaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080808;
+  --bg2:#0f0f0f;
+  --bg3:#141414;
+  --border:#1e1e1e;
+  --border2:#2a2a2a;
+  --text:#ececec;
+  --muted:#777;
+  --faint:#333;
+  --green:#4ade80;
+  --blue:#60a5fa;
+  --purple:#c084fc;
+  --orange:#fb923c;
+  --gold:#fbbf24;
+  --white:#ffffff;
+  --r:0.5rem;--r2:0.75rem;--r3:1rem;--r4:1.25rem;
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:#222;border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);background:rgba(8,8,8,0.88);border-bottom:1px solid var(--border);padding:0 2.5rem;height:58px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:.6rem}
+.nav-logo img{width:28px;height:28px;object-fit:contain;filter:invert(1)}
+.nav-logo-name{font-size:.9rem;font-weight:800;color:var(--white);letter-spacing:-.01em}
+.nav-links{display:flex;align-items:center;gap:2rem}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.8rem;font-weight:500;transition:color .2s;letter-spacing:.01em}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--white);color:#000;padding:.38rem 1.1rem;border-radius:.35rem;font-size:.78rem;font-weight:700;text-decoration:none;transition:opacity .2s;letter-spacing:.01em}
+.nav-cta:hover{opacity:.85}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 2rem 5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:600px;background:radial-gradient(ellipse,rgba(96,165,250,0.09) 0%,transparent 65%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:.45rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:9999px;padding:.3rem .9rem;font-size:.72rem;color:var(--muted);margin-bottom:1.75rem;letter-spacing:.03em}
+.live-dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 2s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.4)}}
+.hero h1{font-size:clamp(3rem,8vw,6rem);font-weight:900;line-height:1.02;letter-spacing:-.04em;margin-bottom:1.5rem;max-width:850px}
+.grad-w{background:linear-gradient(160deg,#fff 40%,rgba(255,255,255,.45));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-b{background:linear-gradient(135deg,#60a5fa,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:1.05rem;color:var(--muted);max-width:520px;margin-bottom:2.75rem;line-height:1.75;font-weight:400}
+.hero-actions{display:flex;gap:.85rem;flex-wrap:wrap;justify-content:center;margin-bottom:4.5rem}
+.btn-p{background:var(--white);color:#000;padding:.7rem 1.6rem;border-radius:.4rem;font-weight:700;font-size:.85rem;text-decoration:none;transition:opacity .2s;letter-spacing:.01em}
+.btn-p:hover{opacity:.87}
+.btn-s{background:rgba(255,255,255,.05);color:var(--text);border:1px solid rgba(255,255,255,.1);padding:.7rem 1.6rem;border-radius:.4rem;font-weight:600;font-size:.85rem;text-decoration:none;transition:all .2s}
+.btn-s:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+.hero-stats{display:flex;gap:3rem;flex-wrap:wrap;justify-content:center}
+.stat{text-align:center}
+.stat-n{font-size:1.9rem;font-weight:900;color:var(--white);letter-spacing:-.03em;line-height:1}
+.stat-l{font-size:.72rem;color:var(--muted);margin-top:.2rem;letter-spacing:.02em}
+
+/* MOCKUP */
+.mockup-wrap{max-width:940px;margin:5.5rem auto 0;padding:0 2rem;position:relative}
+.mockup-glow{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);width:700px;height:350px;background:radial-gradient(ellipse,rgba(96,165,250,0.12),transparent 70%);pointer-events:none;z-index:0}
+.mockup{position:relative;z-index:1;background:var(--bg2);border:1px solid rgba(255,255,255,.07);border-radius:1rem;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.03),0 40px 80px rgba(0,0,0,.7)}
+.mbar{background:#0c0c0c;padding:.55rem 1rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--border)}
+.mdot{width:10px;height:10px;border-radius:50%}
+.murl{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:.2rem;padding:.12rem .65rem;font-size:.65rem;color:var(--faint);flex:1;max-width:230px;margin:0 auto;text-align:center}
+.mlive{font-size:.65rem;color:var(--green);font-weight:600;display:flex;align-items:center;gap:.3rem}
+.mbody{display:grid;grid-template-columns:170px 1fr;min-height:380px}
+.msidebar{background:#0c0c0c;border-right:1px solid var(--border);padding:.8rem 0}
+.mni{padding:.45rem 1.1rem;font-size:.72rem;color:var(--muted);display:flex;align-items:center;gap:.55rem;cursor:default;transition:all .15s}
+.mni.active{color:var(--white);background:rgba(255,255,255,.04);border-left:2px solid var(--blue)}
+.mnl{font-size:.58rem;color:var(--faint);padding:.65rem 1.1rem .25rem;text-transform:uppercase;letter-spacing:.08em}
+.mmain{padding:1.1rem;overflow:hidden}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;margin-bottom:.9rem}
+.kpi{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:.5rem;padding:.65rem .75rem}
+.kpi-l{font-size:.58rem;color:var(--muted);margin-bottom:.2rem}
+.kpi-v{font-size:1.15rem;font-weight:800;color:var(--white)}
+.kpi-d{font-size:.58rem;font-weight:600;margin-top:.1rem}
+.up{color:var(--green)}.dn{color:#f87171}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.mc{background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:.5rem;padding:.75rem}
+.mct{font-size:.65rem;font-weight:700;color:var(--white);margin-bottom:.55rem;display:flex;align-items:center;justify-content:space-between}
+.blive{font-size:.58rem;color:var(--green);font-weight:600;display:flex;align-items:center;gap:.2rem}
+.bauto{font-size:.58rem;color:var(--blue);font-weight:600}
+.cmsg{display:flex;gap:.35rem;margin-bottom:.4rem;align-items:flex-start}
+.cav{width:18px;height:18px;border-radius:50%;background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.25);flex-shrink:0;font-size:.5rem;display:flex;align-items:center;justify-content:center;color:var(--blue);font-weight:700}
+.cb{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:.35rem .35rem .35rem 0;padding:.3rem .55rem;font-size:.62rem;color:var(--text);max-width:180px;line-height:1.4}
+.cmsg.r{flex-direction:row-reverse}
+.cmsg.r .cb{background:#1a2f4a;border-color:#1e3f66;border-radius:.35rem .35rem 0 .35rem}
+.ctyp{display:flex;gap:3px;padding:.3rem .55rem;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:.35rem;width:fit-content}
+.ctyp span{width:4px;height:4px;background:var(--muted);border-radius:50%;animation:typ 1.4s infinite}
+.ctyp span:nth-child(2){animation-delay:.2s}.ctyp span:nth-child(3){animation-delay:.4s}
+@keyframes typ{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-3px)}}
+.li{display:flex;align-items:center;gap:.45rem;margin-bottom:.45rem}
+.lav{width:20px;height:20px;border-radius:50%;font-size:.55rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lin{flex:1}.lname{font-size:.62rem;font-weight:600;color:var(--white)}.lsrc{font-size:.52rem;color:var(--muted)}
+.lsb{display:flex;align-items:center;gap:.35rem;flex-shrink:0}
+.str{width:46px;height:3px;background:var(--border);border-radius:9999px;overflow:hidden}
+.sf{height:100%;border-radius:9999px}
+.sn{font-size:.62rem;font-weight:700;width:18px;text-align:right}
+
+/* SECTIONS */
+section{padding:6rem 2rem}
+.container{max-width:1080px;margin:0 auto}
+.slabel{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(96,165,250,.7);margin-bottom:.75rem}
+.stitle{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;line-height:1.1;letter-spacing:-.025em;margin-bottom:1rem;color:var(--white)}
+.ssub{font-size:.95rem;color:var(--muted);max-width:520px;line-height:1.75}
+
+/* ======= MÓDULOS GLASS ======= */
+.modules-grid{display:grid;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:1rem;overflow:hidden;margin-top:3rem}
+.module-card{
+  background:rgba(15,15,15,0.95);
+  padding:2rem 2.25rem;
+  position:relative;
+  transition:background .25s;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:start;
+  gap:1.5rem;
+}
+.module-card:hover{background:rgba(20,20,20,1)}
+.module-card::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.025) 0%,transparent 60%);
+  pointer-events:none;
+}
+.mod-num{
+  font-size:2.5rem;
+  font-weight:900;
+  letter-spacing:-.04em;
+  line-height:1;
+  color:rgba(255,255,255,.06);
+  font-variant-numeric:tabular-nums;
+  min-width:40px;
+  padding-top:.2rem;
+}
+.mod-body{}
+.mod-title{font-size:1.05rem;font-weight:700;color:var(--white);margin-bottom:.5rem;letter-spacing:-.01em}
+.mod-desc{font-size:.855rem;color:rgba(180,180,180,.75);line-height:1.7;margin-bottom:1.1rem;max-width:60ch}
+.mod-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.tag{
+  font-size:.68rem;
+  font-weight:500;
+  padding:.18rem .65rem;
+  border-radius:9999px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  color:rgba(220,220,220,.7);
+  letter-spacing:.01em;
+  backdrop-filter:blur(4px);
+}
+.mod-price-col{text-align:right;padding-top:.3rem;flex-shrink:0}
+.mod-price-label{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.3rem}
+.mod-price{font-size:1rem;font-weight:800;white-space:nowrap}
+.mod-accent-bar{position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:0}
+
+/* FLUJO */
+.flow-wrap{background:#0a0a0a;border:1px solid var(--border);border-radius:1rem;padding:2.5rem;margin-top:3rem}
+.flow-steps{display:flex;align-items:stretch;gap:0;position:relative}
+.flow-step{flex:1;padding:1.5rem 1.25rem;text-align:center;position:relative}
+.flow-step:not(:last-child)::after{
+  content:'';
+  position:absolute;
+  right:0;top:25%;bottom:25%;
+  width:1px;
+  background:linear-gradient(180deg,transparent,var(--border2),transparent);
+}
+.flow-icon{width:40px;height:40px;margin:0 auto .75rem;border-radius:.5rem;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
+.flow-icon svg{width:18px;height:18px}
+.flow-title{font-size:.8rem;font-weight:700;color:var(--white);margin-bottom:.3rem}
+.flow-desc{font-size:.72rem;color:var(--muted);line-height:1.55}
+
+/* COSTO OPP */
+.co-bg{background:var(--bg2)}
+.bignums{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:1rem;overflow:hidden;margin-top:2.5rem}
+.bignum{background:var(--bg3);padding:2rem;text-align:center}
+.bignum-v{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:900;letter-spacing:-.04em;line-height:1;margin-bottom:.5rem}
+.bignum-l{font-size:.8rem;color:var(--muted);line-height:1.55;max-width:22ch;margin:0 auto}
+.co-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+@media(max-width:680px){.co-grid{grid-template-columns:1fr}}
+.co-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r3);padding:1.5rem}
+.co-title{font-size:.78rem;font-weight:700;color:var(--white);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.co-accent{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.co-table{width:100%;border-collapse:collapse;font-size:.755rem}
+.co-table th{text-align:left;color:var(--muted);font-weight:600;padding:.3rem 0;border-bottom:1px solid var(--border);font-size:.63rem;text-transform:uppercase;letter-spacing:.06em}
+.co-table td{padding:.4rem 0;border-bottom:1px solid rgba(255,255,255,.025);color:rgba(200,200,200,.8);vertical-align:top}
+.co-table td:first-child{color:var(--muted);padding-right:1rem;width:56%}
+.bno{color:#f87171;font-weight:600}.byes{color:var(--green);font-weight:600}
+
+/* COMBOS */
+.combos-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem;margin-top:3rem}
+@media(max-width:900px){.combos-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.combos-grid{grid-template-columns:1fr}}
+.combo-card{
+  border-radius:.85rem;
+  padding:2rem 1.75rem;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.c-a{background:linear-gradient(145deg,#0a1628 0%,#0d1f3c 100%);border:1px solid rgba(96,165,250,.2)}
+.c-b{background:linear-gradient(145deg,#160a28 0%,#220d3e 100%);border:1px solid rgba(192,132,252,.2)}
+.c-c{background:linear-gradient(145deg,#0f0f0f 0%,#181818 100%);border:1px solid rgba(255,255,255,.1)}
+.combo-glow{position:absolute;top:-60px;right:-60px;width:180px;height:180px;border-radius:50%;pointer-events:none}
+.combo-badge{font-size:.65rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:.5rem;opacity:.6}
+.combo-name{font-size:1.55rem;font-weight:900;letter-spacing:-.025em;line-height:1.1;margin-bottom:.3rem;color:var(--white)}
+.combo-sub{font-size:.78rem;color:rgba(255,255,255,.45);margin-bottom:1.25rem;line-height:1.6}
+.combo-items{flex:1;display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.5rem}
+.combo-item{display:flex;align-items:flex-start;gap:.6rem;font-size:.78rem;color:rgba(255,255,255,.65)}
+.combo-item-icon{width:16px;height:16px;border-radius:.25rem;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center}
+.combo-item-icon svg{width:9px;height:9px}
+.combo-price{font-size:2.5rem;font-weight:900;letter-spacing:-.04em;line-height:1;margin-bottom:.2rem}
+.combo-price-label{font-size:.68rem;opacity:.45;letter-spacing:.03em}
+.combo-note{font-size:.7rem;color:rgba(255,255,255,.3);margin-top:.75rem;line-height:1.5;border-top:1px solid rgba(255,255,255,.07);padding-top:.75rem}
+.combo-cta{display:inline-block;margin-top:1.25rem;padding:.55rem 1.25rem;border-radius:.35rem;font-size:.78rem;font-weight:700;text-decoration:none;text-align:center;transition:opacity .2s}
+.combo-cta:hover{opacity:.85}
+
+/* COMP TABLE */
+.comp-wrap{overflow-x:auto;margin-top:2.5rem;border:1px solid var(--border);border-radius:.75rem}
+table{width:100%;border-collapse:collapse}
+th{font-size:.68rem;font-weight:700;color:var(--muted);padding:.9rem 1.2rem;background:rgba(255,255,255,.02);text-align:left;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.07em}
+td{padding:.8rem 1.2rem;font-size:.8rem;border-bottom:1px solid rgba(255,255,255,.03)}
+tr:last-child td{border-bottom:none}
+.dot9{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.4rem;vertical-align:middle}
+.ck{color:var(--green);font-weight:700;font-size:.95rem}
+.ds{color:var(--faint)}
+
+/* TECH */
+.tech-bg{background:var(--bg2)}
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:1rem;overflow:hidden;margin-top:3rem}
+.tech-card{background:var(--bg3);padding:1.1rem 1.25rem;transition:background .2s}
+.tech-card:hover{background:rgba(255,255,255,.02)}
+.tech-cat{font-size:.6rem;color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem}
+.tech-name{font-size:.83rem;font-weight:600;color:rgba(220,220,220,.85)}
+
+/* CTA */
+.cta-sec{text-align:center;padding:9rem 2rem;position:relative;overflow:hidden}
+.cta-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(96,165,250,.07),transparent 70%);pointer-events:none}
+.cta-sec h2{font-size:clamp(2rem,5vw,3.25rem);font-weight:900;letter-spacing:-.03em;margin-bottom:.9rem;color:var(--white)}
+.cta-sec p{font-size:.95rem;color:var(--muted);max-width:440px;margin:0 auto 2.5rem;line-height:1.7}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:1.75rem 2.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.foot-logo{display:flex;align-items:center;gap:.5rem}
+.foot-logo img{width:20px;height:20px;object-fit:contain;filter:invert(1);opacity:.5}
+.foot-logo span{font-size:.75rem;font-weight:700;color:rgba(255,255,255,.3)}
+.foot-r{font-size:.72rem;color:var(--faint)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .mbody{grid-template-columns:1fr}.msidebar{display:none}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .mgrid{grid-template-columns:1fr}
+  .module-card{grid-template-columns:1fr;gap:.75rem}
+  .mod-num{display:none}
+  .mod-price-col{text-align:left}
+  .bignums{grid-template-columns:1fr}
+  .flow-steps{flex-direction:column}
+  .flow-step::after{display:none}
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero>*{animation:fadeUp .55s ease both}
+.hero>*:nth-child(1){animation-delay:.1s}.hero>*:nth-child(2){animation-delay:.2s}.hero>*:nth-child(3){animation-delay:.3s}.hero>*:nth-child(4){animation-delay:.4s}.hero>*:nth-child(5){animation-delay:.5s}.hero>*:nth-child(6){animation-delay:.6s}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="data:image/jpeg;base64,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" alt="AgentBot logo">
+    <span class="nav-logo-name">AgentBot</span>
+  </div>
+  <div class="nav-links">
+    <a href="#modulos">Módulos</a>
+    <a href="#costo">Análisis</a>
+    <a href="#combos">Combos</a>
+    <a href="#tech">Stack</a>
+    <a href="#contacto" class="nav-cta">Hablemos</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">
+    <div class="live-dot"></div>
+    Sistema en producción · Inmobiliarias Argentina
+  </div>
+  <h1><span class="grad-w">Tecnología que trabaja</span><br><span class="grad-b">mientras vos cerrás.</span></h1>
+  <p class="hero-sub">Captación automática de propiedades, CRM con seguimiento total de clientes, publicación en todos los portales desde un solo lugar y un agente que atiende consultas las 24 horas.</p>
+  <div class="hero-actions">
+    <a href="#combos" class="btn-p">Ver propuesta completa</a>
+    <a href="#modulos" class="btn-s">Cómo funciona</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-n">24/7</div><div class="stat-l">Atención automatizada</div></div>
+    <div class="stat"><div class="stat-n">4</div><div class="stat-l">Portales en simultáneo</div></div>
+    <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Leads registrados</div></div>
+    <div class="stat"><div class="stat-n">&lt;3s</div><div class="stat-l">Respuesta al cliente</div></div>
+  </div>
+</section>
+
+<!-- MOCKUP -->
+<div class="mockup-wrap">
+  <div class="mockup-glow"></div>
+  <div class="mockup">
+    <div class="mbar">
+      <div class="mdot" style="background:#ff5f57"></div>
+      <div class="mdot" style="background:#febc2e"></div>
+      <div class="mdot" style="background:#28c840"></div>
+      <div class="murl">agentbot.ai/dashboard</div>
+      <div class="mlive"><div class="live-dot"></div>LIVE</div>
+    </div>
+    <div class="mbody">
+      <div class="msidebar">
+        <div class="mnl">General</div>
+        <div class="mni active">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Overview
+        </div>
+        <div class="mni">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          WhatsApp
+        </div>
+        <div class="mni">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          Instagram
+        </div>
+        <div class="mnl">Comercial</div>
+        <div class="mni">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          Leads
+        </div>
+        <div class="mni">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          Propiedades
+        </div>
+        <div class="mni">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Métricas
+        </div>
+      </div>
+      <div class="mmain">
+        <div class="kpis">
+          <div class="kpi"><div class="kpi-l">Leads Hoy</div><div class="kpi-v">847</div><div class="kpi-d up">+23%</div></div>
+          <div class="kpi"><div class="kpi-l">Resp. promedio</div><div class="kpi-v">3.2s</div><div class="kpi-d dn">-0.8s</div></div>
+          <div class="kpi"><div class="kpi-l">Visitas</div><div class="kpi-v">142</div><div class="kpi-d up">+45%</div></div>
+          <div class="kpi"><div class="kpi-l">Comisiones</div><div class="kpi-v">$89K</div><div class="kpi-d up">+87%</div></div>
+        </div>
+        <div class="mgrid">
+          <div class="mc">
+            <div class="mct">Conversación en Vivo <span class="blive"><div class="live-dot" style="width:5px;height:5px"></div>En curso</span></div>
+            <div class="cmsg"><div class="cav">AB</div><div class="cb">Hola, soy el asistente de la inmobiliaria. ¿Qué estás buscando?</div></div>
+            <div class="cmsg r"><div class="cav" style="background:rgba(255,255,255,.06);border-color:var(--border);color:var(--muted)">MR</div><div class="cb">Depto 3 amb en Palermo, hasta USD 200k.</div></div>
+            <div class="cmsg"><div class="cav">AB</div><div class="cb">Tengo 4 opciones que encajan. ¿Te las mando ahora con fotos?</div></div>
+            <div class="cmsg r"><div class="cav" style="background:rgba(255,255,255,.06);border-color:var(--border);color:var(--muted)">MR</div><div class="cb">Sí, y quiero ver uno el jueves.</div></div>
+            <div class="ctyp"><span></span><span></span><span></span></div>
+          </div>
+          <div class="mc">
+            <div class="mct">Lead Scoring <span class="bauto">Automático</span></div>
+            <div class="li"><div class="lav" style="background:rgba(96,165,250,.12);color:var(--blue)">CF</div><div class="lin"><div class="lname">Carlos Fernández</div><div class="lsrc">WhatsApp · 2min</div></div><div class="lsb"><div class="str"><div class="sf" style="width:95%;background:var(--green)"></div></div><div class="sn" style="color:var(--green)">95</div></div></div>
+            <div class="li"><div class="lav" style="background:rgba(251,191,36,.1);color:var(--gold)">AL</div><div class="lin"><div class="lname">Ana López</div><div class="lsrc">Instagram · 5min</div></div><div class="lsb"><div class="str"><div class="sf" style="width:72%;background:var(--gold)"></div></div><div class="sn" style="color:var(--gold)">72</div></div></div>
+            <div class="li"><div class="lav" style="background:rgba(74,222,128,.1);color:var(--green)">PM</div><div class="lin"><div class="lname">Pedro Martínez</div><div class="lsrc">Email · 8min</div></div><div class="lsb"><div class="str"><div class="sf" style="width:88%;background:var(--green)"></div></div><div class="sn" style="color:var(--green)">88</div></div></div>
+            <div class="li"><div class="lav" style="background:rgba(192,132,252,.1);color:var(--purple)">LR</div><div class="lin"><div class="lname">Laura Rodríguez</div><div class="lsrc">Web · 12min</div></div><div class="lsb"><div class="str"><div class="sf" style="width:40%;background:#444"></div></div><div class="sn" style="color:var(--muted)">41</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MÓDULOS -->
+<section id="modulos">
+  <div class="container">
+    <div class="slabel">Sistema completo</div>
+    <h2 class="stitle">Los 5 módulos que forman el sistema</h2>
+    <p class="ssub">Cada módulo resuelve una parte específica del negocio. Se pueden contratar por separado o como sistema integrado.</p>
+    <div class="modules-grid">
+
+      <div class="module-card" style="border-left:3px solid rgba(74,222,128,.35)">
+        <div class="mod-num">01</div>
+        <div class="mod-body">
+          <div class="mod-title">Captación automática de propiedades nuevas</div>
+          <div class="mod-desc">Todos los días, el sistema revisa ZonaProp, ArgenProp, Facebook Marketplace y Mercado Libre y detecta las propiedades que se publicaron en las últimas horas. Eso que hoy hace un asesor mirando pantallas durante horas, pasa a ejecutarse solo, a las 6 AM, todos los días, sin excepción. Las propiedades nuevas llegan ya procesadas y listas para trabajar.</div>
+          <div class="mod-tags">
+            <span class="tag">ZonaProp</span><span class="tag">ArgenProp</span><span class="tag">Facebook Marketplace</span><span class="tag">Mercado Libre</span><span class="tag">Ejecución automática diaria</span><span class="tag">Sin duplicados</span>
+          </div>
+        </div>
+        <div class="mod-price-col">
+          <div class="mod-price-label">Inversión</div>
+          <div class="mod-price" style="color:rgba(74,222,128,.85)">$800–$1.500</div>
+          <div style="font-size:.62rem;color:var(--muted);margin-top:.15rem">USD</div>
+        </div>
+      </div>
+
+      <div class="module-card" style="border-left:3px solid rgba(251,146,60,.35)">
+        <div class="mod-num">02</div>
+        <div class="mod-body">
+          <div class="mod-title">Agente de prospección y captación</div>
+          <div class="mod-desc">Cuando aparece una propiedad nueva, el agente contacta al propietario por WhatsApp con un mensaje personalizado, explicando por qué conviene trabajar con la inmobiliaria. Si no responden, el sistema hace seguimiento a los dos y cinco días. El asesor solo aparece cuando hay un propietario con interés real. El resto lo maneja el sistema.</div>
+          <div class="mod-tags">
+            <span class="tag">Contacto automático por WhatsApp</span><span class="tag">Mensajes personalizados</span><span class="tag">Seguimiento automático</span><span class="tag">Alquileres y ventas</span>
+          </div>
+        </div>
+        <div class="mod-price-col">
+          <div class="mod-price-label">Inversión</div>
+          <div class="mod-price" style="color:rgba(251,146,60,.85)">$1.500–$3.000</div>
+          <div style="font-size:.62rem;color:var(--muted);margin-top:.15rem">USD</div>
+        </div>
+      </div>
+
+      <div class="module-card" style="border-left:3px solid rgba(96,165,250,.35)">
+        <div class="mod-num">03</div>
+        <div class="mod-body">
+          <div class="mod-title">CRM + gestión de clientes y propiedades</div>
+          <div class="mod-desc">Un panel centralizado donde está todo: cada cliente con su historial completo, qué propiedades consultó, en qué etapa del proceso está, cuál fue el último contacto y qué hay que hacer después. Tareas y recordatorios para cada asesor. Con un clic podés llamar al cliente, abrir el WhatsApp o mandarle un mail. El sistema también genera automáticamente una presentación PDF de cualquier propiedad con fotos, descripción y precio, lista para compartir. Todo sincronizado con TocoBroker y los portales en tiempo real.</div>
+          <div class="mod-tags">
+            <span class="tag">Historial completo de cada cliente</span><span class="tag">Temperatura y etapa comercial</span><span class="tag">Tareas y recordatorios</span><span class="tag">Brochure PDF automático</span><span class="tag">Llamar / WhatsApp / Mail con un clic</span><span class="tag">Sync con TocoBroker</span>
+          </div>
+        </div>
+        <div class="mod-price-col">
+          <div class="mod-price-label">Inversión</div>
+          <div class="mod-price" style="color:rgba(96,165,250,.85)">$2.000–$4.500</div>
+          <div style="font-size:.62rem;color:var(--muted);margin-top:.15rem">USD</div>
+        </div>
+      </div>
+
+      <div class="module-card" style="border-left:3px solid rgba(251,191,36,.35)">
+        <div class="mod-num">04</div>
+        <div class="mod-body">
+          <div class="mod-title">Publicación automática en todos los canales</div>
+          <div class="mod-desc">Cargás la propiedad una sola vez y el sistema la publica en ZonaProp, ArgenProp y Mercado Libre a través de la API de TocoBroker, y al mismo tiempo genera y sube los posts en Instagram y Facebook con el formato correcto para cada plataforma. También podés ver desde el panel cuántas consultas llegaron de cada fuente, para saber dónde vale más invertir.</div>
+          <div class="mod-tags">
+            <span class="tag">ZonaProp · ArgenProp · Mercado Libre</span><span class="tag">Instagram y Facebook automático</span><span class="tag">Una carga, distribución total</span><span class="tag">Métricas por canal</span>
+          </div>
+        </div>
+        <div class="mod-price-col">
+          <div class="mod-price-label">Inversión</div>
+          <div class="mod-price" style="color:rgba(251,191,36,.85)">$800–$1.500</div>
+          <div style="font-size:.62rem;color:var(--muted);margin-top:.15rem">USD</div>
+        </div>
+      </div>
+
+      <div class="module-card" style="border-left:3px solid rgba(192,132,252,.35)">
+        <div class="mod-num">05</div>
+        <div class="mod-body">
+          <div class="mod-title">Agente de atención al cliente y ventas</div>
+          <div class="mod-desc">Un asistente que responde consultas en segundos, todo el día, todos los días. Entiende lo que busca el cliente, accede a la base de propiedades y presenta las opciones que mejor encajan. Califica a cada persona según su interés real y solo pasa al asesor humano cuando hay una oportunidad concreta de cerrar. El equipo deja de gastar energía en consultas que no van a ningún lado y puede enfocarse en los clientes que sí están listos para avanzar.</div>
+          <div class="mod-tags">
+            <span class="tag">Respuesta en menos de 3 segundos</span><span class="tag">Alquileres y ventas</span><span class="tag">Búsqueda inteligente de propiedades</span><span class="tag">Agenda visitas automáticamente</span><span class="tag">Atención 24 horas</span><span class="tag">Escala al asesor cuando corresponde</span>
+          </div>
+        </div>
+        <div class="mod-price-col">
+          <div class="mod-price-label">Inversión</div>
+          <div class="mod-price" style="color:rgba(192,132,252,.85)">$1.300–$3.000</div>
+          <div style="font-size:.62rem;color:var(--muted);margin-top:.15rem">USD</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FLUJO -->
+<section id="flujo" style="padding:4rem 2rem;background:var(--bg2)">
+  <div class="container">
+    <div class="slabel">Cómo funciona</div>
+    <h2 class="stitle" style="margin-bottom:.5rem">El circuito completo del negocio</h2>
+    <p class="ssub" style="margin-bottom:0">Cada módulo alimenta al siguiente. Juntos forman un sistema que no para.</p>
+    <div class="flow-wrap">
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-icon" style="border-color:rgba(74,222,128,.2);background:rgba(74,222,128,.05)">
+            <svg fill="none" stroke="rgba(74,222,128,.8)" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <div class="flow-title" style="color:rgba(74,222,128,.9)">Scraping</div>
+          <div class="flow-desc">El sistema detecta nuevas propiedades en los portales cada mañana y las ingresa al pipeline automáticamente.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-icon" style="border-color:rgba(251,146,60,.2);background:rgba(251,146,60,.05)">
+            <svg fill="none" stroke="rgba(251,146,60,.8)" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div class="flow-title" style="color:rgba(251,146,60,.9)">Captación</div>
+          <div class="flow-desc">El agente contacta a los propietarios con mensajes personalizados y hace seguimiento hasta obtener respuesta.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-icon" style="border-color:rgba(96,165,250,.2);background:rgba(96,165,250,.05)">
+            <svg fill="none" stroke="rgba(96,165,250,.8)" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <div class="flow-title" style="color:rgba(96,165,250,.9)">CRM</div>
+          <div class="flow-desc">La propiedad entra al sistema junto con toda la información. El equipo la gestiona desde un panel único y ordenado.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-icon" style="border-color:rgba(251,191,36,.2);background:rgba(251,191,36,.05)">
+            <svg fill="none" stroke="rgba(251,191,36,.8)" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </div>
+          <div class="flow-title" style="color:rgba(251,191,36,.9)">Difusión</div>
+          <div class="flow-desc">La propiedad se publica en todos los portales y redes sociales al mismo tiempo, con un solo clic.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-icon" style="border-color:rgba(192,132,252,.2);background:rgba(192,132,252,.05)">
+            <svg fill="none" stroke="rgba(192,132,252,.8)" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+          </div>
+          <div class="flow-title" style="color:rgba(192,132,252,.9)">Atención</div>
+          <div class="flow-desc">El agente recibe las consultas, las califica y pasa los interesados reales al asesor ya con todo el contexto.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COSTO OPORTUNIDAD -->
+<section id="costo" class="co-bg">
+  <div class="container">
+    <div class="slabel">El costo de no tenerlo</div>
+    <h2 class="stitle">Lo que se pierde operando sin sistema</h2>
+    <p class="ssub">El mayor costo no aparece en una factura. Aparece en propiedades que no se captaron, clientes que nadie siguió y consultas que llegaron a las 10 de la noche y no tuvieron respuesta hasta el día siguiente.</p>
+
+    <div class="bignums">
+      <div class="bignum"><div class="bignum-v" style="color:var(--blue)">270–450</div><div class="bignum-l">horas por mes que el equipo recupera al no hacer tareas manuales repetitivas</div></div>
+      <div class="bignum"><div class="bignum-v" style="color:var(--orange)">$7.500+</div><div class="bignum-l">USD en ingresos mensuales en riesgo por leads sin seguimiento y propiedades no captadas</div></div>
+      <div class="bignum"><div class="bignum-v" style="color:var(--green)">1 mes</div><div class="bignum-l">es lo que tarda el sistema en amortizarse con solo dos captaciones o cierres adicionales</div></div>
+    </div>
+
+    <div class="co-grid">
+      <div class="co-card">
+        <div class="co-title"><div class="co-accent" style="background:var(--green)"></div>Sin scraping — lo que no llega a tiempo</div>
+        <table class="co-table">
+          <tr><th>Situación</th><th>Consecuencia</th></tr>
+          <tr><td>La propiedad se publicó a las 9 AM y el asesor la vio a las 5 PM</td><td>Ya la captaron otras inmobiliarias</td></tr>
+          <tr><td>Solo se revisa un portal por día</td><td>Se pierden propiedades de los demás</td></tr>
+          <tr><td>El asesor está en reunión o visita</td><td>Ese día no se revisó nada</td></tr>
+          <tr><td>Vacaciones o ausencia</td><td>Días enteros sin detección</td></tr>
+        </table>
+      </div>
+      <div class="co-card">
+        <div class="co-title"><div class="co-accent" style="background:var(--blue)"></div>Sin CRM — lo que no se puede gestionar</div>
+        <table class="co-table">
+          <tr><th>Capacidad</th><th>Sin sistema</th></tr>
+          <tr><td>Ver en qué etapa está cada cliente</td><td><span class="bno">No es posible</span></td></tr>
+          <tr><td>Saber quién no tuvo seguimiento esta semana</td><td><span class="bno">No es posible</span></td></tr>
+          <tr><td>Historial completo de cada cliente</td><td><span class="bno">Queda en los chats</span></td></tr>
+          <tr><td>Generar una presentación de propiedad</td><td><span class="bno">Proceso manual, artesanal</span></td></tr>
+        </table>
+      </div>
+      <div class="co-card">
+        <div class="co-title"><div class="co-accent" style="background:var(--purple)"></div>Sin agente — el asesor saturado</div>
+        <table class="co-table">
+          <tr><th>Problema</th><th>Impacto real</th></tr>
+          <tr><td>Respuestas lentas por volumen de consultas</td><td>El cliente se va a otra inmobiliaria</td></tr>
+          <tr><td>Llega cansado al cliente de alta intención</td><td>Menor tasa de cierre</td></tr>
+          <tr><td>Consultas a las 10 PM sin respuesta</td><td>Lead perdido</td></tr>
+          <tr><td>No tiene en mente las 50 propiedades del portfolio</td><td>Recomienda 2 o 3 de memoria</td></tr>
+        </table>
+      </div>
+      <div class="co-card">
+        <div class="co-title"><div class="co-accent" style="background:var(--gold)"></div>Sin difusión automatizada</div>
+        <table class="co-table">
+          <tr><th>Tarea manual</th><th>Tiempo/Impacto</th></tr>
+          <tr><td>Carga por portal (solo textos y fotos)</td><td>20–40 min por cada uno</td></tr>
+          <tr><td>50 propiedades activas con actualizaciones semanales</td><td>40–80 hs/mes solo en carga</td></tr>
+          <tr><td>Redes sociales irregulares</td><td>El algoritmo baja el alcance</td></tr>
+          <tr><td>Sin métricas por fuente</td><td>No sabés dónde invertir</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMBOS -->
+<section id="combos">
+  <div class="container">
+    <div class="slabel">Propuesta comercial</div>
+    <h2 class="stitle">Tres formas de empezar</h2>
+    <p class="ssub">Dos combos con precio cerrado según prioridad, y una opción de sistema completo que incluye todo.</p>
+    <div class="combos-grid">
+
+      <!-- COMBO A -->
+      <div class="combo-card c-a">
+        <div class="combo-glow" style="background:radial-gradient(circle,rgba(96,165,250,.2),transparent 70%)"></div>
+        <div class="combo-badge" style="color:rgba(96,165,250,.7)">Combo A — Captación</div>
+        <div class="combo-name">Captación<br>Inteligente</div>
+        <div class="combo-sub">Para empezar a ganar terreno: detectar propiedades antes que los demás, contactar propietarios en automático y publicar en todos lados con un clic.</div>
+        <div class="combo-items">
+          <div class="combo-item">
+            <div class="combo-item-icon" style="background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.2)">
+              <svg fill="none" stroke="rgba(74,222,128,.8)" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <span><strong style="color:rgba(255,255,255,.85)">Módulo 01</strong> — Scraping diario de propiedades nuevas en los 4 portales principales</span>
+          </div>
+          <div class="combo-item">
+            <div class="combo-item-icon" style="background:rgba(251,146,60,.1);border:1px solid rgba(251,146,60,.2)">
+              <svg fill="none" stroke="rgba(251,146,60,.8)" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <span><strong style="color:rgba(255,255,255,.85)">Módulo 02</strong> — Agente de prospección que contacta propietarios y hace seguimiento automático</span>
+          </div>
+          <div class="combo-item">
+            <div class="combo-item-icon" style="background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.2)">
+              <svg fill="none" stroke="rgba(251,191,36,.8)" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+            </div>
+            <span><strong style="color:rgba(255,255,255,.85)">Módulo 04</strong> — Publicación simultánea en portales, Instagram y Facebook</span>
+          </div>
+        </div>
+        <div style="background:rgba(96,165,250,.07);border:1px solid rgba(96,165,250,.15);border-radius:.5rem;padding:.85rem 1rem;margin-bottom:.25rem"><div style="font-size:.7rem;color:rgba(96,165,250,.6);margin-bottom:.25rem">Inversión</div><div style="font-size:.9rem;color:rgba(255,255,255,.6);line-height:1.6">El precio se define en función del alcance y las integraciones. Consultanos para armar la propuesta.</div></div>
+        <a href="#contacto" class="combo-cta" style="background:rgba(96,165,250,.12);color:#60a5fa;border:1px solid rgba(96,165,250,.25)">Consultar este combo</a>
+      </div>
+
+      <!-- COMBO B -->
+      <div class="combo-card c-b">
+        <div class="combo-glow" style="background:radial-gradient(circle,rgba(192,132,252,.2),transparent 70%)"></div>
+        <div class="combo-badge" style="color:rgba(192,132,252,.7)">Combo B — Operación</div>
+        <div class="combo-name">Suite de<br>Gestión y Cierre</div>
+        <div class="combo-sub">Para ordenar el negocio y convertir más: CRM completo, publicación automática y un agente que atiende y califica clientes las 24 horas.</div>
+        <div class="combo-items">
+          <div class="combo-item">
+            <div class="combo-item-icon" style="background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.2)">
+              <svg fill="none" stroke="rgba(96,165,250,.8)" stroke-width="2.5" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <span><strong style="color:rgba(255,255,255,.85)">Módulo 03</strong> — CRM con historial de clientes, tareas, recordatorios y brochures PDF automáticos</span>
+          </div>
+          <div class="combo-item">
+            <div class="combo-item-icon" style="background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.2)">
+              <svg fill="none" stroke="rgba(251,191,36,.8)" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+            </div>
+            <span><strong style="color:rgba(255,255,255,.85)">Módulo 04</strong> — Publicación simultánea en portales, Instagram y Facebook</span>
+          </div>
+          <div class="combo-item">
+            <div class="combo-item-icon" style="background:rgba(192,132,252,.1);border:1px solid rgba(192,132,252,.2)">
+              <svg fill="none" stroke="rgba(192,132,252,.8)" stroke-width="2.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </div>
+            <span><strong style="color:rgba(255,255,255,.85)">Módulo 05</strong> — Agente de ventas que atiende, califica y agenda visitas sin intervención humana</span>
+          </div>
+        </div>
+        <div style="background:rgba(192,132,252,.07);border:1px solid rgba(192,132,252,.15);border-radius:.5rem;padding:.85rem 1rem;margin-bottom:.25rem"><div style="font-size:.7rem;color:rgba(192,132,252,.6);margin-bottom:.25rem">Inversión</div><div style="font-size:.9rem;color:rgba(255,255,255,.6);line-height:1.6">El precio se define en función del alcance y las integraciones. Consultanos para armar la propuesta.</div></div>
+        <a href="#contacto" class="combo-cta" style="background:rgba(192,132,252,.12);color:#c084fc;border:1px solid rgba(192,132,252,.25)">Consultar este combo</a>
+      </div>
+
+      <!-- COMBO C — SISTEMA COMPLETO -->
+      <div class="combo-card c-c">
+        <div class="combo-glow" style="background:radial-gradient(circle,rgba(255,255,255,.06),transparent 70%)"></div>
+        <div class="combo-badge" style="color:rgba(255,255,255,.4)">Sistema Completo — Todos los módulos</div>
+        <div class="combo-name">Inmobiliaria<br>del Futuro</div>
+        <div class="combo-sub">El sistema entero: desde que aparece una propiedad nueva hasta que se cierra la operación. Sin intervención manual en los procesos repetitivos.</div>
+        <div class="combo-items">
+          <div class="combo-item">
+            <div class="combo-item-icon" style="background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.15)">
+              <svg fill="none" stroke="rgba(74,222,128,.7)" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <span><strong style="color:rgba(255,255,255,.75)">Módulo 01</strong> — Scraping diario de los 4 portales. Propiedades nuevas detectadas cada mañana.</span>
+          </div>
+          <div class="combo-item">
+            <div class="combo-item-icon" style="background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.15)">
+              <svg fill="none" stroke="rgba(251,146,60,.7)" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <span><strong style="color:rgba(255,255,255,.75)">Módulo 02</strong> — Captación automática: el sistema contacta propietarios y hace seguimiento sin que intervenga nadie.</span>
+          </div>
+          <div class="combo-item">
+            <div class="combo-item-icon" style="background:rgba(96,165,250,.08);border:1px solid rgba(96,165,250,.15)">
+              <svg fill="none" stroke="rgba(96,165,250,.7)" stroke-width="2.5" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <span><strong style="color:rgba(255,255,255,.75)">Módulo 03</strong> — CRM completo: clientes, historial, tareas, recordatorios y brochures PDF en segundos.</span>
+          </div>
+          <div class="combo-item">
+            <div class="combo-item-icon" style="background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.15)">
+              <svg fill="none" stroke="rgba(251,191,36,.7)" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+            </div>
+            <span><strong style="color:rgba(255,255,255,.75)">Módulo 04</strong> — Una carga, publicación en todos los portales y redes al mismo tiempo.</span>
+          </div>
+          <div class="combo-item">
+            <div class="combo-item-icon" style="background:rgba(192,132,252,.08);border:1px solid rgba(192,132,252,.15)">
+              <svg fill="none" stroke="rgba(192,132,252,.7)" stroke-width="2.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </div>
+            <span><strong style="color:rgba(255,255,255,.75)">Módulo 05</strong> — Agente de ventas 24/7: atiende, filtra, presenta propiedades y agenda visitas.</span>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:.5rem;padding:1rem;margin-bottom:.25rem">
+          <div style="font-size:.75rem;color:rgba(255,255,255,.5);margin-bottom:.3rem">Inversión a medida</div>
+          <div style="font-size:.9rem;color:rgba(255,255,255,.75);line-height:1.6">El precio del sistema completo se define en función del alcance real, las integraciones existentes y el volumen de la operación. Hablemos para armar una propuesta específica.</div>
+        </div>
+        <a href="#contacto" class="combo-cta" style="background:rgba(255,255,255,.07);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.12)">Solicitar propuesta completa</a>
+      </div>
+
+    </div>
+
+    <!-- TABLA -->
+    <div class="comp-wrap" style="margin-top:2.5rem">
+      <table>
+        <thead>
+          <tr>
+            <th>Módulo</th>
+            <th>Individual</th>
+            <th style="color:rgba(96,165,250,.8)">Combo A</th>
+            <th style="color:rgba(192,132,252,.8)">Combo B</th>
+            <th style="color:rgba(255,255,255,.5)">Sistema Completo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="dot9" style="background:rgba(74,222,128,.7)"></span>01 Scraping diario</td><td style="color:var(--muted)">$800–$1.500</td><td><span class="ck">✓</span></td><td><span class="ds">—</span></td><td><span class="ck" style="color:rgba(255,255,255,.5)">✓</span></td></tr>
+          <tr><td><span class="dot9" style="background:rgba(251,146,60,.7)"></span>02 Agente de captación</td><td style="color:var(--muted)">$1.500–$3.000</td><td><span class="ck">✓</span></td><td><span class="ds">—</span></td><td><span class="ck" style="color:rgba(255,255,255,.5)">✓</span></td></tr>
+          <tr><td><span class="dot9" style="background:rgba(96,165,250,.7)"></span>03 CRM + ERP + BD</td><td style="color:var(--muted)">$2.000–$4.500</td><td><span class="ds">—</span></td><td><span class="ck" style="color:var(--purple)">✓</span></td><td><span class="ck" style="color:rgba(255,255,255,.5)">✓</span></td></tr>
+          <tr><td><span class="dot9" style="background:rgba(251,191,36,.7)"></span>04 Difusión multicanal</td><td style="color:var(--muted)">$800–$1.500</td><td><span class="ck">✓</span></td><td><span class="ck" style="color:var(--purple)">✓</span></td><td><span class="ck" style="color:rgba(255,255,255,.5)">✓</span></td></tr>
+          <tr><td><span class="dot9" style="background:rgba(192,132,252,.7)"></span>05 Agente de ventas 24/7</td><td style="color:var(--muted)">$1.300–$3.000</td><td><span class="ds">—</span></td><td><span class="ck" style="color:var(--purple)">✓</span></td><td><span class="ck" style="color:rgba(255,255,255,.5)">✓</span></td></tr>
+          <tr><td style="font-weight:700;color:var(--white)">Total</td><td style="color:var(--muted);font-size:.72rem">Hasta $13.500</td><td style="font-weight:700;color:rgba(96,165,250,.7)">A consultar</td><td style="font-weight:700;color:rgba(192,132,252,.7)">A consultar</td><td style="color:rgba(255,255,255,.45);font-size:.8rem">A consultar</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- TECH -->
+<section id="tech" class="tech-bg" style="padding:5rem 2rem">
+  <div class="container">
+    <div class="slabel">Tecnología</div>
+    <h2 class="stitle">Lo que corre por debajo</h2>
+    <p class="ssub">Herramientas de producción, no prototipos. El mismo stack que corre hoy en proyectos del sector en Argentina.</p>
+    <div class="tech-grid">
+      <div class="tech-card"><div class="tech-cat">Automatización</div><div class="tech-name">N8N</div></div>
+      <div class="tech-card"><div class="tech-cat">Base de datos</div><div class="tech-name">Supabase / PostgreSQL</div></div>
+      <div class="tech-card"><div class="tech-cat">Inteligencia Artificial</div><div class="tech-name">Claude (Anthropic)</div></div>
+      <div class="tech-card"><div class="tech-cat">IA alternativa</div><div class="tech-name">GPT-4o / OpenRouter</div></div>
+      <div class="tech-card"><div class="tech-cat">Mensajería</div><div class="tech-name">WhatsApp Business API</div></div>
+      <div class="tech-card"><div class="tech-cat">Atención al cliente</div><div class="tech-name">Chatwoot</div></div>
+      <div class="tech-card"><div class="tech-cat">Scraping</div><div class="tech-name">Python / Playwright</div></div>
+      <div class="tech-card"><div class="tech-cat">Portales</div><div class="tech-name">TocoBroker API</div></div>
+      <div class="tech-card"><div class="tech-cat">Redes sociales</div><div class="tech-name">Instagram + Facebook API</div></div>
+      <div class="tech-card"><div class="tech-cat">Interfaz</div><div class="tech-name">React / Next.js</div></div>
+      <div class="tech-card"><div class="tech-cat">Deploy</div><div class="tech-name">Vercel / Docker</div></div>
+      <div class="tech-card"><div class="tech-cat">Versionado</div><div class="tech-name">GitHub</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-sec" id="contacto">
+  <div style="position:relative;z-index:1">
+    <div class="slabel" style="color:rgba(96,165,250,.7);text-align:center;margin-bottom:.75rem">¿Hablamos?</div>
+    <h2>El sistema que tu<br>inmobiliaria necesita.</h2>
+    <p>Listo en semanas, con tecnología que ya está corriendo para otras inmobiliarias del mercado argentino. Sin contratos complicados, sin letra chica.</p>
+    <div style="display:flex;gap:.85rem;justify-content:center;flex-wrap:wrap">
+      <a href="https://wa.me/5491100000000" class="btn-p">Escribir por WhatsApp</a>
+      <a href="mailto:hola@agentbot.ai" class="btn-s">Contactar por mail</a>
+    </div>
+    <div style="margin-top:2.5rem;display:flex;align-items:center;justify-content:center;gap:.5rem">
+      <img src="data:image/jpeg;base64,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" alt="AgentBot" style="width:22px;height:22px;object-fit:contain;filter:invert(1);opacity:.35">
+      <span style="font-size:.78rem;color:var(--faint);font-weight:600">AgentBot</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">
+    <img src="data:image/jpeg;base64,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" alt="AgentBot">
+    <span>AgentBot · 2026</span>
+  </div>
+  <div class="foot-r">Propuesta confidencial · Precios en USD · Versión Abril 2026</div>
+</footer>
+
+</body>
+</html>
